@@ -166,7 +166,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Install mise-managed toolchain (Java, Python, uv)
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
