@@ -44,7 +44,7 @@ An enabled app needs at least one `*-dlurl`. Everything else is optional.
 
 ```toml
 [Reddit]
-patches-source = ["MorpheApp/morphe-patches", "BlazeFTL/FTL-Patches"]
+patches-source = ["MorpheApp/morphe-patches", "jkennethcarino/adobo"]
 exclusive = true
 patches = ["Hide ads", "Remove Languages"]
 

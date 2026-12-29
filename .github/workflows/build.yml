@@ -1,7 +1,6 @@
 name: Build
 permissions:
-  contents: write
-  actions: read
+  contents: read
 on:
   schedule:
     # Cheap patch-update probe; the build itself only runs when check_updates finds a new patches release.
@@ -54,9 +53,11 @@ jobs:
       needs_build: ${{ steps.check.outputs.needs_build }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install mise-managed toolchain (Python, uv)
-        uses: jdx/mise-action@v5.8.0
+        uses: jdx/mise-action@v5
         with:
           install: true
           cache: true
@@ -78,9 +79,11 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install mise-managed toolchain (Python, uv)
-        uses: jdx/mise-action@v5.8.0
+        uses: jdx/mise-action@v5
         with:
           install: true
           cache: true
@@ -92,7 +95,7 @@ jobs:
           APP_FILTER: ${{ inputs.app_name }}
         run: |
           MATRIX=$(uv run python -m scripts.cli matrix "${APP_FILTER}")
-          echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
   apk_matrix:
     needs: setup_matrix
     # Without this, the implicit success() fails when check_updates was skipped (manual dispatch), skipping every build.
@@ -107,8 +110,9 @@ jobs:
       matrix: ${{ fromJson(needs.setup_matrix.outputs.matrix) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-depth: 1
           submodules: true
       - name: Setup build environment
@@ -186,11 +190,11 @@ jobs:
       actions: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install mise-managed toolchain (Python, uv)
-        uses: jdx/mise-action@v5.8.0
+        uses: jdx/mise-action@v5
         with:
           install: true
           cache: true
@@ -200,22 +204,26 @@ jobs:
         id: check_artifacts
         continue-on-error: true
         run: |
-          if gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts \
-            --jq '.artifacts[] | select(.name | startswith("apks-")) | .name' | grep -q .; then
-            echo "has_artifacts=true" >> $GITHUB_OUTPUT
+          names="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts"             --jq '.artifacts[] | select(.name | startswith("apks-")) | .name')"
+          if [[ -n "$names" ]]; then
+            echo "has_artifacts=true" >> "$GITHUB_OUTPUT"
           else
-            echo "has_artifacts=false" >> $GITHUB_OUTPUT
+            echo "has_artifacts=false" >> "$GITHUB_OUTPUT"
             exit 1
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
       - name: Prepare version
         if: steps.check_artifacts.outputs.has_artifacts == 'true'
         id: version
         run: |
           # Run number keeps same-day builds on distinct tags, so Obtainium sees each as an update.
-          VER="$(date +%y.%m.%d)-${{ github.run_number }}"
-          echo "version=${VER}" >> $GITHUB_OUTPUT
+          VER="$(date +%y.%m.%d)-${RUN_NUMBER}"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
       - name: Download all APKs
         if: steps.check_artifacts.outputs.has_artifacts == 'true'
         uses: actions/download-artifact@v8
@@ -234,9 +242,11 @@ jobs:
         id: get_output
         run: |
           DELIM="$(openssl rand -hex 8)"
-          echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
-          uv run python -m scripts.cli extras combine-logs build-logs >> "$GITHUB_OUTPUT"
-          echo "${DELIM}" >> "$GITHUB_OUTPUT"
+          {
+            echo "BUILD_LOG<<${DELIM}"
+            uv run python -m scripts.cli extras combine-logs build-logs
+            echo "${DELIM}"
+          } >> "$GITHUB_OUTPUT"
       - name: Cleanup old releases
         # Full builds only: a single-app build must not push the other apps' last good APKs out of the kept window.
         if: steps.check_artifacts.outputs.has_artifacts == 'true' && inputs.app_name == ''
@@ -253,7 +263,7 @@ jobs:
             done
       - name: Upload APKs to release
         if: steps.check_artifacts.outputs.has_artifacts == 'true'
-        uses: svenstaro/upload-release-action@2.11.5
+        uses: svenstaro/upload-release-action@v2
         with:
           body: ${{ steps.get_output.outputs.BUILD_LOG }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}

@@ -4,12 +4,12 @@ runs:
   using: composite
   steps:
     - name: Install mise-managed toolchain (Python, uv, Java)
-      uses: jdx/mise-action@v5.8.0
+      uses: jdx/mise-action@v5
       with:
         install: true
         cache: true
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v4.0.4
+      uses: android-actions/setup-android@v4
     # Cache a user-owned SDK root: the runner's own build-tools are root-owned, so tar cannot restore over them.
     - name: Cache Android SDK Build Tools
       id: build-tools-cache

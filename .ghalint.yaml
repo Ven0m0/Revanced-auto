@@ -1,0 +1,36 @@
+# SHA pinning is intentionally not used; actions float on their latest major tag.
+excludes:
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/cache
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/checkout
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/configure-pages
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/deploy-pages
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/download-artifact
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/github-script
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/jekyll-build-pages
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/upload-artifact
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: actions/upload-pages-artifact
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: android-actions/setup-android
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: astral-sh/setup-uv
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: jdx/mise-action
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: oven-sh/setup-bun
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: stefanzweifel/git-auto-commit-action
+  - policy_name: action_ref_should_be_full_length_commit_sha
+    action_name: svenstaro/upload-release-action
+  # git-auto-commit-action pushes the state file with the checkout credentials.
+  - policy_name: checkout_persist_credentials_should_be_false
+    workflow_file_path: .github/workflows/build.yml
+    job_name: release

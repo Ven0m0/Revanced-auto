@@ -32,15 +32,15 @@ patches-source = "MorpheApp/morphe-patches"
 # Patch sources used by the sections below (see docs/PATCHES.md):
 # - Morphe (default): MorpheApp/morphe-patches
 # - Adobo: jkennethcarino/adobo
-# - BlazeFTL (universal APK-size/ads/analytics cleanup): BlazeFTL/FTL-Patches
 # - Hushfeed (TikTok): SysAdminDoc/hushfeed
 # - Doom's Morphe Patches (Google Photos): rushiranpise/morphe-patches
 # - Brave and universal patches: dh6k/morphe-patches
-# - kveld9 (Brave, Discord cleanup): kveld9/kveld-morphe-patches
-# - kveld9 Extra (SD Maid): kveld9/kveld-extra-morphe-patches
-# - SoundCloud: kondratjev/morphe-patches
-# - Google Maps (microG): Dutch App Patches, a GitLab patches-bundle.json URL (see docs/CONFIG.md)
-# - Discord: VenusIsJaded/Venus-Patches, jrddupont/discord-patches
+# - kveld9 (cleanup patches, Brave on the dev branch): Codeberg patches-bundle.json URL (moved off GitHub)
+# - kveld9 Extra (SD Maid): git.kvkdns.org patches-bundle.json URL
+# - HushGram (Instagram), HushPinterest (Pinterest): SysAdminDoc/HushGram, SysAdminDoc/HushPinterest
+# - Lurk (Twitch): jordanwoodson/lurk-morphe-patches; Hyzor (Chess): hyzor/hyzor-morphe-patches
+# - Google Maps (microG), SoundCloud: Dutch App Patches, a GitLab patches-bundle.json URL (see docs/CONFIG.md)
+# - Discord: skmedix/Neptune-Patches
 # - External bundles aggregator: brosssh/revanced-external-bundles
 # patches-source accepts a list of the above to merge patches from multiple bundles.
 
@@ -60,7 +60,10 @@ patches-source = "MorpheApp/morphe-patches"
 [TikTok]
 enabled = true
 app-name = "TikTok"
-patches-source = ["SysAdminDoc/hushfeed", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "SysAdminDoc/hushfeed",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 apkmirror-dlurl = "https://apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly"
@@ -196,9 +199,6 @@ patches = [
   "Remove Voice Tools",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
-  "Remove Debug Info",
-  "Remove Tracking Libraries",
 ]
 
 [TikTok.patch-options."Advanced downloads"]
@@ -411,13 +411,11 @@ enabled = true
 app-name = "YT"
 # Selection exported from Morphe Manager (morphe_Morphe_Patches_youtube-2026-11-07-031056.json,
 # morphe_kveld9_Patches_youtube-2026-11-07-031101.json, morphe_Thread_Ripper_patche_youtube-2026-11-07-031104.json).
-# BlazeFTL "APK Junk Cleanup" is deliberately absent: it deletes org/joda/, which crashes YouTube at startup
-# (java.io.IOException: Resource not found "org/joda/time/tz/data/ZoneInfoMap").
 # bennytsai1234/youtube-thread-ripper: verified upstream only on YouTube 21.16.256, reported to work on newer versions.
 # It needs Spoof video streams set to a non-SABR client (visionOS / Android VR Downgraded) in-app.
 patches-source = [
   "MorpheApp/morphe-patches",
-  "kveld9/kveld-morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
   "bennytsai1234/youtube-thread-ripper",
 ]
 cli-source = "MorpheApp/morphe-cli"
@@ -521,14 +519,11 @@ patches = [
   "Watch later improvements",
   # kveld9 Patches
   "Clean App Packaging",
-  "Remove Debug Info",
   "Remove Extra Languages (Universal)",
-  "Remove Tracking Libraries",
   "Remove Unused Screen Sizes",
   "Remove ads",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
   # Thread Ripper
   "Multi-connection video download",
   "Stall recovery",
@@ -552,7 +547,10 @@ lightThemeColor = "\"in-app\""
 [Music-Morphed]
 enabled = true
 app-name = "YT Music"
-patches-source = ["BlazeFTL/FTL-Patches", "MorpheApp/morphe-patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "MorpheApp/morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 uptodown-dlurl = "https://youtube-music.en.uptodown.com/android"
@@ -561,12 +559,6 @@ archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.a
 apkpure-dlurl = "https://apkpure.net/youtube-music/com.google.android.apps.youtube.music"
 exclusive = true
 patches = [
-  "APK Junk Cleanup",
-  "Png Optimizer",
-  "Remove Ads",
-  "Remove Analytics",
-  "Remove Duplicate Graphics",
-  "Remove Languages",
   # "Bypass certificate checks" and "Hide filter bar" come from the Manager export but are not in Morphe Patches
   # v2.2.0 or v2.2.0-dev.5 yet; the build only warns about them until a release ships them.
   "Bypass certificate checks",
@@ -604,20 +596,11 @@ patches = [
   "Third-party lyrics",
   # kveld9 cleanup
   "Clean App Packaging",
-  "Remove Debug Info",
-  "Remove Tracking Libraries",
+  "Remove Extra Languages (Universal)",
   "Remove Unused Screen Sizes",
+  "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
 ]
-
-# BlazeFTL "APK Junk Cleanup" splitByArch from the export is left out: the bundle (v1.43.7.4) no longer has that
-# option (it now has stripLibs/keepAbi, both off by default), so the defaults apply.
-[Music-Morphed.patch-options."Remove Duplicate Graphics"]
-targetDensity = "\"xxhdpi\""
-
-[Music-Morphed.patch-options."Remove Languages"]
-keepLanguages = "[\"en\"]"
 
 [Music-Morphed.patch-options."Shrink WebP Images"]
 stripIcc = "true"
@@ -625,7 +608,10 @@ stripIcc = "true"
 [Reddit-Morphed]
 enabled = true
 app-name = "Reddit"
-patches-source = ["MorpheApp/morphe-patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "MorpheApp/morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 apkmirror-dlurl = "https://apkmirror.com/apk/redditinc/reddit"
@@ -668,9 +654,6 @@ patches = [
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
-  "Remove Debug Info",
-  "Remove Tracking Libraries",
 ]
 
 [Reddit-Morphed.patch-options."Custom branding name for Reddit"]
@@ -687,10 +670,13 @@ stripIcc = "true"
 enabled = true
 app-name = "Brave"
 # kveld9 goes last: later bundles win on duplicate names, and both bundles ship "Brave Origin".
-patches-source = ["dh6k/morphe-patches", "kveld9/kveld-morphe-patches"]
-# Brave has no pinned "version", so it follows the patches (auto). kveld9 only bumps its Brave
-# target on the experimental channel (v2.11.0-experimental.12 supports 1.99.57; stable v2.10.1 is
-# still on 1.98.63), hence "dev" so the newest supported Brave is always the one built.
+patches-source = [
+  "dh6k/morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/dev/patches-bundle.json",
+]
+# Brave has no pinned "version", so it follows the patches (auto). kveld9 only bumps its Brave target on the
+# experimental channel, hence its dev-branch URL above. patches-version = "dev" applies to dh6k only: URL sources
+# ignore it.
 patches-version = "dev"
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
@@ -701,46 +687,37 @@ exclusive = true
 # Selection exported from Morphe Manager (morphe_kveld9_Patches_browser-2026-11-06-151242.json and
 # morphe_Brave_and_universal__browser-2026-11-06-151245.json).
 patches = [
-  "Block Motion Sensors",
-  "Block Popups & Ratings",
+  "Block Device Sensors",
+  "Block Popups & Prompts",
   "Block Telemetry",
   "Block Tracking SDKs",
   "Brave Origin",
   "Brave Startup Performance Optimization",
   "Clean App Packaging",
   "Clean New Tab",
-  "Close Tab In Group Order",
-  "Custom Brave theme",
-  "Keep All Tabs Loaded",
-  "Remove Debug Info",
+  "Close Tab in Group Order",
+  "Custom Brave Theme",
   "Remove Extra Languages",
-  "Remove Tracking Libraries",
-  "Remove Unused AI & VPN",
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
-  "Shrink WebP Images",
-  "Silence System Logs",
+  "Strip WebP Metadata",
   "Skip Welcome Screens",
-  "Stop Background Wakeups",
   "Stop Promo Notifications",
-  "Stop Text Sharing with System",
+  "Disable System Text Capture",
 ]
 
-[Brave.patch-options."Remove Unused AI & VPN"]
-removeVpnLibrary = "true"
-
-[Brave.patch-options."Shrink WebP Images"]
+[Brave.patch-options."Strip WebP Metadata"]
 stripIcc = "true"
 
-[Brave.patch-options."Silence System Logs"]
-logLevel = "\"all\""
-
-# SD Maid 2/SE. kveld9 Extra "Unlock Pro" targets only the FOSS build (eu.darken.sdmse 2.2.2-rc0), which is published
+# SD Maid 2/SE. kveld9 Extra "Unlock Pro" targets only the FOSS build (eu.darken.sdmse, 2.3.0-rc0 as of bundle v1.41.0), which is published
 # only as a GitHub release asset on d4rken-org/sdmaid-se, so the stock APK comes from there.
 [SDMaid]
 enabled = true
 app-name = "SDMaid"
-patches-source = ["kveld9/kveld-extra-morphe-patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 github-dlurl = "https://github.com/d4rken-org/sdmaid-se"
@@ -750,24 +727,24 @@ exclusive = true
 patches = [
   "Unlock Pro",
   "Clean App Packaging",
-  "Remove Debug Info",
   "Remove Extra Languages (Universal)",
-  "Remove Tracking Libraries",
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
 ]
 
 [SDMaid.patch-options."Shrink WebP Images"]
 stripIcc = "true"
 
-# SoundCloud. Selection exported from Morphe Manager (morphe_Kondratjev_Patches_android-2026-10-25-160121.json).
+# SoundCloud. Selection exported from Morphe Manager (morphe_manager_settings.json, 2026-12-29; Dutch App Patches).
 
 [SoundCloud]
 enabled = false
 app-name = "SoundCloud"
-patches-source = ["kondratjev/morphe-patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "https://gitlab.com/johninnld/nl-morphe-patches/-/raw/main/patches-bundle.json",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/soundcloud/soundcloud-soundcloud/"
@@ -780,15 +757,13 @@ patches = [
   "Disable analytics",
   "Disable consent popup",
   "Enable SoundCloud Go",
+  "Ignore device limit",
   # kveld9 cleanup
   "Clean App Packaging",
-  "Remove Debug Info",
   "Remove Extra Languages (Universal)",
-  "Remove Tracking Libraries",
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
 ]
 
 [SoundCloud.patch-options."Shrink WebP Images"]
@@ -804,7 +779,7 @@ enabled = true
 app-name = "GoogleMaps"
 patches-source = [
   "https://gitlab.com/johninnld/nl-morphe-patches/-/raw/main/patches-bundle.json",
-  "kveld9/kveld-morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
 ]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
@@ -844,9 +819,6 @@ patches = [
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
-  "Remove Debug Info",
-  "Remove Tracking Libraries",
 ]
 
 [GoogleMaps.patch-options."Change app name"]
@@ -862,14 +834,17 @@ locales = "\"en, de\""
 [GoogleMaps.patch-options."Shrink WebP Images"]
 stripIcc = "true"
 
-# Pinterest. Selection exported from Morphe Manager (morphe_browzomje_Patches_pinterest-2026-11-06-151218.json and
-# morphe_kveld9_Patches_pinterest-2026-11-06-151221.json). browzomje targets Pinterest 14.23.0-14.43.0.
+# Pinterest. Selection exported from Morphe Manager (morphe_manager_settings.json, 2026-12-29): HushPinterest
+# (SysAdminDoc/HushPinterest) plus the kveld9 cleanup set.
 # No APKMirror URL: /apk/pinterest/pinterest/ answers plain HTTP with a Cloudflare challenge (403), as Discord does.
 [Pinterest]
 enabled = false
 app-name = "Pinterest"
 # kveld9 goes last: later bundles win on duplicate names.
-patches-source = ["browzomje/browzomje-patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "SysAdminDoc/HushPinterest",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 package-name = "com.pinterest"
@@ -877,59 +852,85 @@ uptodown-dlurl = "https://pinterest.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.net/pinterest/com.pinterest"
 exclusive = true
 patches = [
-  "Block Tracking SDKs",
-  "Choose startup tab",
-  "Clean App Packaging",
-  "Disable AppsFlyer tracking",
-  "Disable Google Engage",
-  "Disable Google Engage worker",
-  "Disable ads",
-  "Disable email confirmation dialog",
-  "Disable third-party trackers",
+  "AMOLED black",
+  "Best video quality",
+  "Board order when saving",
+  "Change package name",
+  "Custom font",
+  "Custom save sound",
+  "Custom splash logo",
+  "Customize board tabs",
+  "Disable analytics",
+  "Disable update nag",
   "Download board",
-  "Download images in highest available quality",
-  "Download pin from long press",
-  "Download video",
-  "Filter pin menu actions",
-  "GmsCore support for Pinterest",
-  "Hide Create nav button",
-  "Hide Notifications nav button",
-  "Hide Search nav button",
-  "Hide ad views",
+  "Download pins",
+  "Expand board list",
+  "Filter feed",
+  "Filter pin menu",
+  "Fix push notifications",
+  "Fold related pins",
+  "Full-size profile photos",
+  "GmsCore support",
+  "Hide AI-labeled pins",
+  "Hide Assistant",
+  "Hide Inbox updates",
+  "Hide ads",
+  "Hide advertising ID",
+  "Hide blue highlight ring",
+  "Hide closeup buttons",
   "Hide comments",
-  "Hide greeting header buttons",
-  "Hide save for later tooltip",
-  "Hide screenshot share menu",
+  "Hide creator name on pins",
+  "Hide header buttons",
+  "Hide navigation buttons",
+  "Hide pin author",
+  "Hide pin title and description",
+  "Hide pop-up banners",
+  "Hide related pins",
+  "Hide save toasts",
   "Hide search history",
+  "Hide shopping and product pins",
+  "Hide suggested boards",
+  "Hide survey prompts",
+  "Hide topic suggestions",
+  "Hide visual search thumbnails",
+  "HushPinterest settings",
   "Keep Home feed",
-  "Morphe runtime names",
-  "Morphe settings entry",
-  "Morphe settings screen (label)",
-  "Morphe settings screen (manifest)",
-  "Neutralize advertising ID",
-  "Open links in the default browser",
+  "Let the screen sleep",
+  "Like and comment history",
+  "Long-press download",
+  "No screenshot share menu",
+  "Open links in your browser",
+  "Original-quality images",
+  "Pin video playback",
+  "Pinch to zoom only",
+  "Quiet email reminders",
+  "Remove ad tracking permissions",
+  "Show image size",
+  "Show posted date",
+  "Spoof signature for Google sign-in",
+  "Strip link tracking",
+  "Swipe down to close pins",
+  "System share sheet",
+  # kveld9 cleanup
+  "Clean App Packaging",
   "Remove Extra Languages (Universal)",
-  "Remove Tracking Libraries",
   "Remove Unused Screen Sizes",
-  "Repair Firebase registration",
-  "Sanitize copied links",
-  "Sanitize shared links",
-  "Show pin image information",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
-  "Remove Debug Info",
 ]
 
 [Pinterest.patch-options."Shrink WebP Images"]
 stripIcc = "true"
 
-# Discord. Selection exported from Morphe Manager (morphe_Venus_Patches_venus-2026-11-06-151212.json and
-# morphe_kveld9_Patches_venus-2026-11-06-151214.json; jrddupont's Pin app to built-in bundle is added by hand).
+# Discord. Selection exported from Morphe Manager (morphe_manager_settings.json, 2026-12-29): Neptune Patches
+# (skmedix/Neptune-Patches) plus the kveld9 cleanup set.
 [Discord]
 enabled = true
 app-name = "Discord"
-patches-source = ["VenusIsJaded/Venus-Patches", "kveld9/kveld-morphe-patches"]
+patches-source = [
+  "skmedix/Neptune-Patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "Morphe"
 # Local-only: APKMirror shows GitHub runners an interactive "Verify you are human" check for Discord, and no
@@ -943,7 +944,7 @@ package-name = "com.discord"
 version = "351.11"
 exclusive = true
 patches = [
-  # Venus Patches
+  # Neptune Patches
   "Account switcher",
   "Alert when you're removed",
   "Always trust links and files",
@@ -956,6 +957,8 @@ patches = [
   "Complete Quests automatically",
   "Complete badges automatically",
   "Compress big files",
+  "Copy mentions",
+  "Copy profile bios",
   "Custom branding",
   "Custom idle time",
   "Custom themes",
@@ -966,6 +969,7 @@ patches = [
   "Disable install attribution",
   "Disable telemetry and touch logging",
   "Double-tap to reply",
+  "Download profile pictures and banners",
   "Download voice messages",
   "Edit messages on this phone",
   "Edit servers locally",
@@ -979,7 +983,6 @@ patches = [
   "Full-screen chat in landscape",
   "Hide blocked or ignored messages",
   "Hide typing indicator",
-  "HypeSquad house",
   "Icon packs",
   "Jump to first message",
   "Keep Bluetooth audio clear in calls",
@@ -988,9 +991,12 @@ patches = [
   "Leave group DMs silently",
   "Listen along",
   "Load full-quality images",
+  "Local bookmarks",
   "Material You colors",
   "Message highlights",
   "Mutual group DMs",
+  "Neptune button on profile bar",
+  "Neptune settings",
   "Pastel name colors",
   "Pause invites",
   "Platform spoof",
@@ -1010,6 +1016,7 @@ patches = [
   "Skip delete confirmation",
   "Skip pin confirmation",
   "Tap mentions to open profiles",
+  "Time zones",
   "Translate messages",
   "Unlock Discord experiments",
   "Unlock Nitro themes",
@@ -1018,19 +1025,14 @@ patches = [
   "Use your phone's font",
   "User activity notifications",
   "User and server reviews",
-  "Venus button on profile bar",
-  "Venus settings",
   "View raw data",
   "Voice channel options",
   # kveld9
   "Clean App Packaging",
   "Remove Extra Languages (Universal)",
-  "Remove Tracking Libraries",
   "Remove Unused Screen Sizes",
   "Shrink PNG Images",
   "Shrink WebP Images",
-  "Silence System Logs",
-  "Remove Debug Info",
 ]
 
 [Discord.patch-options."Custom branding"]
@@ -1038,3 +1040,399 @@ iconBackground = "\"#EB459E\""
 
 [Discord.patch-options."Shrink WebP Images"]
 stripIcc = "true"
+
+# Instagram, Twitch and Chess: selections exported from Morphe Manager (morphe_manager_settings.json, 2026-12-29).
+# The export lists the bundles' renamed packages; package-name is the stock app.
+
+[Instagram]
+enabled = true
+app-name = "Instagram"
+patches-source = [
+  "SysAdminDoc/HushGram",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/instagram/instagram-instagram/"
+apkpure-dlurl = "https://apkpure.net/instagram/com.instagram.android"
+# URLs carry no package id, so list-versions needs it spelled out.
+package-name = "com.instagram.android"
+exclusive = true
+patches = [
+  "Accent color",
+  "Allow screenshots",
+  "Ambient light",
+  "App-only proxy",
+  "Ask before a call",
+  "Ask before a follow",
+  "Ask before a like",
+  "Ask before a refresh",
+  "Ask for VP9 instead of AV1",
+  "Auto scroll in Home",
+  "Back closes the comment photo",
+  "Back leaves Home",
+  "Block likes, replies and posts in Ghost mode",
+  "Blur the bars around Reels",
+  "Call blocker",
+  "Carousel arrows",
+  "Center names in chats",
+  "Change the like animation",
+  "Chat bubbles",
+  "Chat history tools",
+  "Chat plus menu",
+  "Clean up Reels",
+  "Clear the media cache",
+  "Control taps and volume on Reels",
+  "Control the reel above comments",
+  "Copy comment",
+  "Copy links from chat buttons",
+  "Data saver",
+  "Default playback quality",
+  "Don't reply on comment tap",
+  "Don't report Blend visits",
+  "Don't report screenshots",
+  "Don't save recent searches",
+  "Don't send feed view history",
+  "Don't send reel watch history",
+  "Double tap to skip on Reels",
+  "Download any reel",
+  "Download any story",
+  "Download any video",
+  "Download voice messages",
+  "Emoji style",
+  "Expand captions",
+  "Explore without personalization",
+  "Find the reel you came from",
+  "Font",
+  "Full resolution photos",
+  "Full screen Reels and Home",
+  "Glass in chats",
+  "Glass tab bar",
+  "Group Instagram's notifications",
+  "Hide AI-labeled reels",
+  "Hide Follow on feed posts",
+  "Hide Follow on stories",
+  "Hide Followers and Following on profiles",
+  "Hide GIFs in comments",
+  "Hide Instagram Plus prompts",
+  "Hide Instants",
+  "Hide Made with Edits",
+  "Hide Meta AI",
+  "Hide New message button and suggestions",
+  "Hide Notes on profile pictures",
+  "Hide Reels in the feed",
+  "Hide activity bubbles",
+  "Hide ads",
+  "Hide captions",
+  "Hide comments",
+  "Hide group buttons on the share sheet",
+  "Hide highlights",
+  "Hide lives in Reels",
+  "Hide paid partnership Reels",
+  "Hide posts when you block someone",
+  "Hide profile banners",
+  "Hide profile tabs",
+  "Hide reels by caption words",
+  "Hide reels with few views",
+  "Hide reels you've seen",
+  "Hide rows in Instagram's settings",
+  "Hide suggested accounts in DMs",
+  "Hide suggested accounts in Reels",
+  "Hide suggested people on profiles",
+  "Hide suggested posts",
+  "Hide suggested stories",
+  "Hide that you're typing",
+  "Hide the 2x popup on Reels",
+  "Hide the Community Standards reminder",
+  "Hide the Explore grid",
+  "Hide the Reels tab",
+  "Hide the Repost button",
+  "Hide the Share button",
+  "Hide the Threads button",
+  "Hide the audio icon on posts",
+  "Hide the comment emoji row",
+  "Hide the home feed",
+  "Hide the line under names",
+  "Hide the notes row",
+  "Hide the reply box on stories",
+  "Hide the search bar in Messages",
+  "Hide your active status",
+  "Hold for 2x on feed videos",
+  "Home header text",
+  "HushGram launch screen",
+  "HushGram settings",
+  "Install next to Instagram",
+  "Jump a profile's posts to a date",
+  "Keep HDR on photo uploads",
+  "Keep HDR on video uploads",
+  "Keep Home's top bar",
+  "Keep Reels auto scroll on",
+  "Keep a seek bar on Reels",
+  "Keep in chat",
+  "Keep online history",
+  "Keep photo locations from Instagram",
+  "Keep playing in the background",
+  "Keep stories playing while zooming",
+  "Keep story buttons below the story",
+  "Keep story viewers",
+  "Keep the Reels top bar",
+  "Keep the reel speed",
+  "Keep the tab bar on a reel's profile",
+  "Keep the tab bar on reel links",
+  "Keep your place in Home",
+  "Let the screen sleep when a reel stops",
+  "Lock your messages",
+  "Long press to zoom",
+  "Loop a story",
+  "Map button on Search",
+  "Mark one-time photos and videos",
+  "Message box buttons",
+  "Open comment GIFs full screen",
+  "Open comments without the keyboard",
+  "Open links in external browser",
+  "Open reel links on that reel",
+  "Phone layout on big screens",
+  "Pick the app icon",
+  "Pinch to zoom on Reels",
+  "Preview chats",
+  "Primary and General tabs",
+  "Profile posts as a list",
+  "Pure black dark mode",
+  "Read messages without the seen receipt",
+  "Record calls",
+  "Reels on Home below the name",
+  "Remove build expired popup",
+  "Remove the advertising ID",
+  "Remove the empty space at the bottom",
+  "Restore trust on re-signed builds",
+  "Resume long videos",
+  "Rounded post corners",
+  "Run without Play services",
+  "Sanitize sharing links",
+  "Save chat photos and videos",
+  "Save comment photo",
+  "Save in the post menu",
+  "Save profile picture",
+  "Saved on your profile",
+  "Search blocked accounts",
+  "Search comments",
+  "See who a story mentions",
+  "Seek bar on feed videos",
+  "Seek bar on stories",
+  "Select all in Your activity",
+  "Sent follow requests",
+  "Shorter Active now",
+  "Show a post's exact time",
+  "Show a reel's exact time",
+  "Show a story's exact time",
+  "Show all recent searches",
+  "Show hidden like counts",
+  "Show if a profile follows you",
+  "Show when someone was last active",
+  "Skip the ad data reminder",
+  "Skip the collections tray",
+  "Skip the contacts and location popups",
+  "Smooth story opening",
+  "Sort reels on profiles",
+  "Speed button on stories",
+  "Split the notes row",
+  "Spoof location",
+  "Start Home on Following",
+  "Start feed videos with sound",
+  "Start on x86 devices",
+  "Start reels with sound",
+  "Start stories with sound",
+  "Stop Reels scrolling",
+  "Stop Story auto-advance",
+  "Stop background wake-ups",
+  "Stop swipe to create",
+  "Stop swipe up to reply",
+  "Stop swiping between tabs",
+  "Stop videos looping",
+  "Stories priority",
+  "Story ring size",
+  "Story rings on saved posts",
+  "Story text fonts",
+  "Swipe left to open the profile",
+  "Swipe through a chat's photos and posts",
+  "Swipe through a chat's reels",
+  "Swipe through liked reels",
+  "Swipe through saved reels",
+  "Tab bar layout",
+  "Tap a feed video to pause it",
+  "Tap to play",
+  "Thicker story progress bar",
+  "Three-dot menu items",
+  "Translate comments automatically",
+  "Turn off HDR brightness boosts",
+  "Turn off double tap to like",
+  "Upload stories at full quality",
+  "Use the highest refresh rate",
+  "View DM photos and videos anonymously",
+  "View live anonymously",
+  "View stories anonymously",
+  "Watch again in the feed",
+  "Zoom comment photos",
+  "iOS look for shared posts",
+  # kveld9 cleanup
+  "Clean App Packaging",
+  "Remove Extra Languages (Universal)",
+  "Remove Unused Screen Sizes",
+  "Shrink PNG Images",
+  "Shrink WebP Images",
+]
+
+[Instagram.patch-options."Shrink WebP Images"]
+stripIcc = "true"
+
+[Twitch]
+enabled = true
+app-name = "Twitch"
+patches-source = [
+  "jordanwoodson/lurk-morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/twitch-interactive-inc/twitch/"
+apkpure-dlurl = "https://apkpure.net/twitch/tv.twitch.android.app"
+# URLs carry no package id, so list-versions needs it spelled out.
+package-name = "tv.twitch.android.app"
+exclusive = true
+patches = [
+  "Audio button in picture-in-picture",
+  "Audio interruptions",
+  "Auto-claim Drops",
+  "Auto-claim channel points",
+  "Avoid stitched ads",
+  "Background audio",
+  "Black theme",
+  "Block client ads",
+  "Block display ads",
+  "Block update prompts",
+  "Chat appearance",
+  "Chat filters",
+  "Chat overlay",
+  "Chat timestamps",
+  "Clean share links",
+  "Clone app",
+  "Compact chat",
+  "Compact stream info",
+  "Default playback speed",
+  "Default video quality",
+  "Disable analytics",
+  "Disable autoplay",
+  "Disable low latency",
+  "Don't save searches",
+  "Double tap to seek",
+  "Download clips",
+  "Emote and badge info",
+  "Fill screen",
+  "Fix notifications",
+  "Fix startup hangs",
+  "Fix web page errors",
+  "Force ExoPlayer",
+  "Force landscape",
+  "Google sign-in",
+  "Guest chat",
+  "Hide Home's tab row",
+  "Hide chat header and input",
+  "Hide content label",
+  "Hide cookie notice",
+  "Hide follow and notification buttons",
+  "Hide mature content warning",
+  "Hide shared chat label",
+  "Hide streams",
+  "Hide subscription upsells",
+  "Highlight first-time chatters",
+  "Hold backspace",
+  "Hold for 2x speed",
+  "Keep Drops banner",
+  "Latency badge",
+  "Lurk icon",
+  "Mute live ads",
+  "Navigation bar",
+  "No automatic feed refresh",
+  "No automatic picture-in-picture",
+  "Player gestures",
+  "Refresh stream",
+  "Reload chat history",
+  "Remember playback speed",
+  "Remove tracking permissions",
+  "Show deleted messages",
+  "Show exact counts",
+  "Sleep timer",
+  "Startup tab",
+  "Stop raid redirects",
+  "Tablet layout",
+  "Tabletop mode",
+  "Third-party badges",
+  "Third-party emotes",
+  "Use native player",
+  "Use the camera cutout area",
+  "VOD chapters",
+  "Watch without signing in",
+  # kveld9 cleanup
+  "Clean App Packaging",
+  "Remove Extra Languages (Universal)",
+  "Remove Unused Screen Sizes",
+  "Shrink PNG Images",
+  "Shrink WebP Images",
+]
+
+[Twitch.patch-options."Shrink WebP Images"]
+stripIcc = "true"
+
+[Twitch.patch-options."Default video quality"]
+quality = "\"108060\""
+
+[Chess]
+enabled = true
+app-name = "Chess"
+patches-source = [
+  "hyzor/hyzor-morphe-patches",
+  "https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
+]
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/chess-com/chess-play-learn/"
+apkpure-dlurl = "https://apkpure.net/chess-play-learn/com.chess"
+# URLs carry no package id, so list-versions needs it spelled out.
+package-name = "com.chess"
+# hyzor's "GmsCore support" (in the export) aborts patching: it reads the stock APK's signing certificate and finds none.
+exclusive = true
+patches = [
+  "AMOLED black",
+  "Accent color",
+  "Arcade animations",
+  "Arrows in games",
+  "Board colors",
+  "Clone Chess.com",
+  "Customize Home screen",
+  "Customize bottom bar",
+  "Hide Premium-only content",
+  "Lichess Puzzles",
+  "Limits as toasts",
+  "No ads",
+  "No rating prompts",
+  "Stockfish analysis",
+  "Time controls under a minute",
+  "Unlimited Game Review",
+  "Unlimited Play Coach",
+  "Unlock Premium content",
+  "Unlock all bots",
+  "Unlock all themes",
+  "hyzor's Patches settings",
+  # kveld9 cleanup
+  "Clean App Packaging",
+  "Remove Extra Languages (Universal)",
+  "Remove Unused Screen Sizes",
+  "Shrink PNG Images",
+  "Shrink WebP Images",
+]
+
+[Chess.patch-options."Shrink WebP Images"]
+stripIcc = "true"
+
+[Chess.patch-options."Stockfish analysis"]
+stockfishEngine = "\"arm64-v8a\""
