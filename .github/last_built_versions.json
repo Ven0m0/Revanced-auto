@@ -37,9 +37,9 @@
   "patches_tag_SysAdminDoc/hushfeed@latest": "v0.90.0",
   "patches_tag_bennytsai1234/youtube-thread-ripper@latest": "v0.4.0",
   "patches_tag_dh6k/morphe-patches@dev": "v1.10.0",
-  "patches_tag_https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/dev/patches-bundle.json@dev": "2.15.0-experimental.12",
+  "patches_tag_https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/dev/patches-bundle.json@dev": "2.15.0-experimental.13",
   "patches_tag_https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json@latest": "2.14.1",
-  "patches_tag_https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json@latest": "1.41.0",
+  "patches_tag_https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json@latest": "1.41.3",
   "patches_tag_https://gitlab.com/johninnld/nl-morphe-patches/-/raw/main/patches-bundle.json@latest": "1.108.1",
   "patches_tag_hyzor/hyzor-morphe-patches@latest": "v1.28.3",
   "patches_tag_jordanwoodson/lurk-morphe-patches@latest": "v1.31.1"
