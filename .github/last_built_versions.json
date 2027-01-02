@@ -39,7 +39,7 @@
   "patches_tag_dh6k/morphe-patches@dev": "v1.10.0",
   "patches_tag_https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/dev/patches-bundle.json@dev": "2.15.0-experimental.16",
   "patches_tag_https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json@latest": "2.15.0",
-  "patches_tag_https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json@latest": "1.42.1",
+  "patches_tag_https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json@latest": "1.42.4",
   "patches_tag_https://gitlab.com/johninnld/nl-morphe-patches/-/raw/main/patches-bundle.json@latest": "1.108.1",
   "patches_tag_hyzor/hyzor-morphe-patches@latest": "v1.29.1",
   "patches_tag_jordanwoodson/lurk-morphe-patches@latest": "v1.31.1"
