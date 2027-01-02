@@ -32,7 +32,7 @@
   "app_chess_patches_source": "hyzor/hyzor-morphe-patches,https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json",
   "app_chess_cli_source": "MorpheApp/morphe-cli",
   "app_chess_version": "auto",
-  "patches_tag_MorpheApp/morphe-patches@latest": "v2.8.0",
+  "patches_tag_MorpheApp/morphe-patches@latest": "v2.9.0",
   "patches_tag_SysAdminDoc/HushGram@latest": "v0.0.27",
   "patches_tag_SysAdminDoc/hushfeed@latest": "v0.91.0",
   "patches_tag_bennytsai1234/youtube-thread-ripper@latest": "v0.4.0",
